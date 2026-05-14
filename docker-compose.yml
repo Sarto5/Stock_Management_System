@@ -1,0 +1,27 @@
+services:
+
+  web:
+
+    build: .
+
+    ports:
+      - "8080:80"
+
+    volumes:
+      - .:/var/www/html
+
+    depends_on:
+      - database
+
+  database:
+
+    image: mysql:8.0
+
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: stock_system
+
+    ports:
+      - "3307:3306"
